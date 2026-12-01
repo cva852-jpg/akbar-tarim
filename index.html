@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#075e54" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>واتساب أخبار تريم</title>
+  <style>
+    :root {
+      --wa-green: #075e54;
+      --wa-green-dark: #05463f;
+      --wa-action: #25d366;
+      --wa-action-hover: #1ebe5d;
+      --install-bg: #eef7f2;
+      --install-border: #128c7e;
+      --bg-page: #f0f2f5;
+      --card-bg: #ffffff;
+      --text-main: #111b21;
+      --text-muted: #54656f;
+      --border-soft: #e2e8ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 36px;
+    }
+
+    /* الشريط العلوي */
+    .topbar {
+      background: linear-gradient(135deg, var(--wa-green), var(--wa-green-dark));
+      color: #ffffff;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar img {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .topbar-title h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .topbar-title p {
+      font-size: 0.82rem;
+      color: #d9fdd3;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* خانة أيقونة التثبيت الخاصة */
+    .install-box {
+      background: var(--install-bg);
+      border: 1.5px solid var(--install-border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(7, 94, 84, 0.08);
+    }
+
+    .install-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .install-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid #c5e3d6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .install-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .install-text h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--wa-green-dark);
+      margin-bottom: 2px;
+    }
+
+    .install-text p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .install-btn {
+      background-color: var(--wa-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .install-btn:hover {
+      background-color: var(--wa-green-dark);
+    }
+
+    .install-hint {
+      display: none;
+      background: #ffffff;
+      border: 1px dashed var(--install-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .install-hint.show {
+      display: block;
+    }
+
+    /* خانات التواصل البارزة */
+    .section-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--wa-green);
+      padding-right: 4px;
+    }
+
+    .wa-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-right: 6px solid var(--wa-action);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(17, 27, 33, 0.05);
+    }
+
+    .wa-card-info h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .wa-card-info p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .wa-btn {
+      background-color: var(--wa-action);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .wa-btn:hover {
+      background-color: var(--wa-action-hover);
+    }
+
+    .wa-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* خانة الرسالة السريعة */
+    .composer-box {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(17, 27, 33, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .composer-box h2 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #cfd8de;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #fafbfc;
+      outline: none;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: var(--wa-green);
+      background: #ffffff;
+    }
+
+    .field-group textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .full-btn {
+      width: 100%;
+      padding: 13px;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 520px) {
+      .install-box,
+      .wa-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .install-btn,
+      .wa-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <img src="icon-192.png" alt="شعار واتساب أخبار تريم" onerror="this.style.display='none'" />
+    <div class="topbar-title">
+      <h1>واتساب أخبار تريم</h1>
+      <p>تواصل مباشر وسريع عبر واتساب</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- خانة أيقونة التثبيت الخاصة -->
+    <section class="install-box" aria-label="تثبيت التطبيق">
+      <div class="install-brand">
+        <div class="install-icon-wrap">
+          <img src="icon-192.png" alt="أيقونة تثبيت التطبيق" onerror="this.style.display='none'" />
+        </div>
+        <div class="install-text">
+          <h2>تثبيت التطبيق على الجهاز</h2>
+          <p id="installStatusText">أضف أيقونة واتساب أخبار تريم للوصول السريع</p>
+        </div>
+      </div>
+
+      <button type="button" class="install-btn" id="installAppBtn">
+        <span>⬇</span>
+        <span id="installBtnLabel">تثبيت التطبيق</span>
+      </button>
+    </section>
+
+    <div class="install-hint" id="installHint">
+      لإضافة التطبيق على هاتفك: افتح قائمة المتصفح (⋮ أو المشاركة) واختر <strong>«إضافة إلى الشاشة الرئيسية»</strong> أو <strong>«تثبيت التطبيق»</strong>.
+    </div>
+
+    <div class="section-label">خانات التواصل المباشر بالواتساب</div>
+
+    <!-- غيّر الأرقام حسب حاجتك بالصيغة الدولية بدون أصفار بادئة -->
+    <div class="wa-card">
+      <div class="wa-card-info">
+        <h2>إدارة أخبار تريم</h2>
+        <p>للتواصل المباشر وإرسال الأخبار والملاحظات</p>
+      </div>
+      <a
+        class="wa-btn"
+        href="https://wa.me/967775035954?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D9%85%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1%20%D8%AA%D8%B1%D9%8A%D9%85."
+        target="_blank"
+        rel="noopener"
+      >تواصل بالواتس</a>
+    </div>
+
+    <div class="wa-card">
+      <div class="wa-card-info">
+        <h2>الإعلانات والتنسيق</h2>
+        <p>لطلب نشر إعلان أو تنسيق رسالة عبر واتساب</p>
+      </div>
+      <a
+        class="wa-btn"
+        href="https://wa.me/967775035954?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D8%B9%D8%A8%D8%B1%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1%20%D8%AA%D8%B1%D9%8A%D9%85."
+        target="_blank"
+        rel="noopener"
+      >تواصل بالواتس</a>
+    </div>
+
+    <!-- خانة إرسال رسالة جاهزة إلى واتساب -->
+    <form class="composer-box" id="waForm">
+      <h2>إرسال رسالة سريعة عبر واتساب</h2>
+
+      <div class="field-group">
+        <label for="targetSelect">اختر الجهة أو الرقم</label>
+        <select id="targetSelect">
+          <option value="967775035954">إدارة أخبار تريم</option>
+          <option value="967775035954">قسم الإعلانات</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="senderName">الاسم (اختياري)</label>
+        <input type="text" id="senderName" placeholder="اكتب اسمك هنا" />
+      </div>
+
+      <div class="field-group">
+        <label for="messageText">نص الرسالة</label>
+        <textarea id="messageText" placeholder="اكتب رسالتك هنا ليتم فتحها مباشرة في واتساب..." required></textarea>
+      </div>
+
+      <button type="submit" class="wa-btn full-btn">فتح المحادثة في واتساب</button>
+    </form>
+  </main>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById("installAppBtn");
+    const installBtnLabel = document.getElementById("installBtnLabel");
+    const installStatusText = document.getElementById("installStatusText");
+    const installHint = document.getElementById("installHint");
+
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    if (isStandalone) {
+      installBtnLabel.textContent = "مثبّت على الجهاز";
+      installStatusText.textContent = "التطبيق يعمل حالياً كأيقونة مستقلة على جهازك";
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installBtnLabel.textContent = "تثبيت التطبيق";
+      installStatusText.textContent = "اضغط لتثبيت التطبيق مباشرة على جهازك";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installHint.classList.remove("show");
+        if (choice && choice.outcome === "accepted") {
+          installBtnLabel.textContent = "تم التثبيت";
+          installStatusText.textContent = "تمت إضافة أيقونة التطبيق بنجاح";
+        }
+      } else {
+        installHint.classList.toggle("show");
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      installHint.classList.remove("show");
+      installBtnLabel.textContent = "تم التثبيت";
+      installStatusText.textContent = "تمت إضافة أيقونة التطبيق بنجاح";
+    });
+
+    document.getElementById("waForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const phone = document.getElementById("targetSelect").value.replace(/\D/g, "");
+      const name = document.getElementById("senderName").value.trim();
+      const text = document.getElementById("messageText").value.trim();
+      if (!text) return;
+
+      const fullMessage = name
+        ? `الاسم: ${name}\nالرسالة: ${text}`
+        : text;
+
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(fullMessage)}`;
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
+
