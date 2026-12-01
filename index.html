@@ -138,6 +138,7 @@
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       transition: background-color 0.2s ease;
     }
@@ -312,13 +313,13 @@
         </div>
         <div class="install-text">
           <h2>تثبيت التطبيق على الجهاز</h2>
-          <p>أضف أيقونة واتساب أخبار تريم للوصول السريع</p>
+          <p id="installStatusText">أضف أيقونة واتساب أخبار تريم للوصول السريع</p>
         </div>
       </div>
 
       <button type="button" class="install-btn" id="installAppBtn">
         <span>⬇</span>
-        <span>تثبيت التطبيق</span>
+        <span id="installBtnLabel">تثبيت التطبيق</span>
       </button>
     </section>
 
@@ -328,7 +329,7 @@
 
     <div class="section-label">خانات التواصل المباشر بالواتساب</div>
 
-    <!-- غيّر الأرقام والرسائل حسب حاجتك بالصيغة الدولية بدون أصفار بادئة -->
+    <!-- غيّر الأرقام حسب حاجتك بالصيغة الدولية بدون أصفار بادئة -->
     <div class="wa-card">
       <div class="wa-card-info">
         <h2>إدارة أخبار تريم</h2>
@@ -384,22 +385,46 @@
   <script>
     let deferredInstallPrompt = null;
     const installBtn = document.getElementById("installAppBtn");
+    const installBtnLabel = document.getElementById("installBtnLabel");
+    const installStatusText = document.getElementById("installStatusText");
     const installHint = document.getElementById("installHint");
+
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    if (isStandalone) {
+      installBtnLabel.textContent = "مثبّت على الجهاز";
+      installStatusText.textContent = "التطبيق يعمل حالياً كأيقونة مستقلة على جهازك";
+    }
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
+      installBtnLabel.textContent = "تثبيت التطبيق";
+      installStatusText.textContent = "اضغط لتثبيت التطبيق مباشرة على جهازك";
     });
 
     installBtn.addEventListener("click", async () => {
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
+        const choice = await deferredInstallPrompt.userChoice;
         deferredInstallPrompt = null;
         installHint.classList.remove("show");
+        if (choice && choice.outcome === "accepted") {
+          installBtnLabel.textContent = "تم التثبيت";
+          installStatusText.textContent = "تمت إضافة أيقونة التطبيق بنجاح";
+        }
       } else {
         installHint.classList.toggle("show");
       }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      installHint.classList.remove("show");
+      installBtnLabel.textContent = "تم التثبيت";
+      installStatusText.textContent = "تمت إضافة أيقونة التطبيق بنجاح";
     });
 
     document.getElementById("waForm").addEventListener("submit", function (e) {
