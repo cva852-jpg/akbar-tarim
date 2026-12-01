@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#075e54" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>واتساب أخبار تريم - خدمات تريم</title>
+  <style>
+    :root {
+      --wa-green: #075e54;
+      --wa-green-dark: #05463f;
+      --wa-action: #25d366;
+      --wa-action-hover: #1ebe5d;
+      --install-bg: #eef7f2;
+      --install-border: #128c7e;
+      --bg-page: #f0f2f5;
+      --card-bg: #ffffff;
+      --text-main: #111b21;
+      --text-muted: #54656f;
+      --border-soft: #e2e8ec;
+      --accent-soft: #e7f8ef;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+      --danger-text: #be123c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 44px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--wa-green), var(--wa-green-dark));
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .topbar img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .topbar-title h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-title p {
+      font-size: 0.78rem;
+      color: #d9fdd3;
+    }
+
+    .sync-badge {
+      background: rgba(255, 255, 255, 0.14);
+      color: #e9ffe6;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tabs-bar {
+      max-width: 680px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      background: #ffffff;
+      color: var(--text-muted);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--wa-green);
+      color: #ffffff;
+      border-color: var(--wa-green);
+      box-shadow: 0 3px 10px rgba(7, 94, 84, 0.18);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view-panel.active {
+      display: flex;
+    }
+
+    .fx-strip {
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-right: 5px solid var(--wa-green);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 6px rgba(17, 27, 33, 0.04);
+    }
+
+    .fx-rates {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fx-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--wa-green);
+    }
+
+    .fx-updated {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .fx-values {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .fx-pill {
+      background: #f4f7f9;
+      border: 1px solid #dce5ea;
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 0.84rem;
+    }
+
+    .fx-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calc-btn {
+      background: var(--wa-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .calc-btn:hover {
+      background: var(--wa-green-dark);
+    }
+
+    .admin-mini-btn {
+      background: #eef3f6;
+      color: var(--text-main);
+      border: 1px solid #cfd8de;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .quick-amounts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .install-box {
+      background: var(--install-bg);
+      border: 1.5px solid var(--install-border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(7, 94, 84, 0.08);
+    }
+
+    .install-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .install-icon-wrap {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid #c5e3d6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .install-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .install-text h2 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--wa-green-dark);
+      margin-bottom: 2px;
+    }
+
+    .install-text p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .install-btn {
+      background-color: var(--wa-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .install-btn:hover {
+      background-color: var(--wa-green-dark);
+    }
+
+    .install-hint {
+      display: none;
+      background: #ffffff;
+      border: 1px dashed var(--install-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .install-hint.show {
+      display: block;
+    }
+
+    .section-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--wa-green);
+      padding-right: 4px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .service-tile {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 15px 14px;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(17, 27, 33, 0.04);
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .service-tile:hover {
+      border-color: var(--wa-green);
+      box-shadow: 0 4px 12px rgba(7, 94, 84, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .service-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .service-emoji {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .service-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--wa-green);
+      background: #f0faf4;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .service-tile h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .service-tile p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .wa-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-right: 6px solid var(--wa-action);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(17, 27, 33, 0.05);
+    }
+
+    .wa-card-info h2 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .wa-card-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .wa-btn {
+      background-color: var(--wa-action);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 15px;
+      border-radius: 10px;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .wa-btn:hover {
+      background-color: var(--wa-action-hover);
+    }
+
+    .wa-btn:active {
+      transform: scale(0.98);
+    }
+
+    .call-btn {
+      background-color: #eef4f8;
+      color: var(--wa-green-dark);
+      border: 1.5px solid #c9dce6;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 13px;
+      border-radius: 10px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .composer-box {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(17, 27, 33, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .composer-box h2 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cfd8de;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      background: #fafbfc;
+      outline: none;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: var(--wa-green);
+      background: #ffffff;
+    }
+
+    .field-group textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .full-btn {
+      width: 100%;
+      padding: 12px;
+      font-size: 0.96rem;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 27, 33, 0.56);
+      z-index: 50;
+      padding: 16px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--wa-green), var(--wa-green-dark));
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .modal-header h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .list-item-card {
+      background: #f9fbfc;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-item-card.urgent {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+
+    .item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .item-badge {
+      background: #e3f5ec;
+      color: var(--wa-green-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .urgent .item-badge {
+      background: #ffe4e6;
+      color: var(--danger-text);
+    }
+
+    .item-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      background: #f2f5f7;
+      color: var(--text-main);
+      border: 1px solid #d5dfe6;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--wa-green);
+      color: #ffffff;
+      border-color: var(--wa-green);
+    }
+
+    .calc-box {
+      background: #f4f9f6;
+      border: 1.5px solid #bfe2d0;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .calc-result {
+      background: #ffffff;
+      border: 1.5px solid var(--wa-green);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--wa-green-dark);
+      text-align: center;
+    }
+
+    .sub-form {
+      background: #f8fafb;
+      border: 1.5px solid #d6e0e6;
+      border-radius: 12px;
+      padding: 13px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sub-form.open {
+      display: flex;
+    }
+
+    @media (max-width: 520px) {
+      .install-box,
+      .wa-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .install-btn,
+      .wa-btn {
+        width: 100%;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img src="icon-192.png" alt="شعار واتساب أخبار تريم" onerror="this.style.display='none'" />
+      <div class="topbar-title">
+        <h1>واتساب أخبار تريم</h1>
+        <p>تواصل مباشر وخدمات ذكية لأهل تريم</p>
+      </div>
+    </div>
+    <span class="sync-badge" id="syncStatusBadge">تريم • جاهز</span>
+  </header>
+
+  <nav class="tabs-bar" aria-label="أقسام التطبيق">
+    <button type="button" class="tab-btn active" id="tabHomeBtn" onclick="switchTab('home')">
+      <span>💬</span>
+      <span>الرئيسية والواتساب</span>
+    </button>
+    <button type="button" class="tab-btn" id="tabServicesBtn" onclick="switchTab('services')">
+      <span>⚡</span>
+      <span>خدمات تريم</span>
+    </button>
+  </nav>
+
+  <main class="container">
+    <section class="fx-strip" aria-label="أسعار الصرف في تريم">
+      <div class="fx-rates">
+        <div class="fx-title">
+          <span>💱 سعر الصرف اليوم في تريم</span>
+          <span class="fx-updated" id="fxUpdatedText">• افتراضي</span>
+        </div>
+        <div class="fx-values">
+          <span class="fx-pill" id="sarRateText">السعودي: --</span>
+          <span class="fx-pill" id="usdRateText">الدولار: --</span>
+        </div>
+      </div>
+      <div class="fx-actions">
+        <button type="button" class="calc-btn" onclick="openModal('fxCalc')">🧮 حاسبة الصرف</button>
+        <button type="button" class="admin-mini-btn" onclick="openModal('fxAdmin')">تحديث السعر</button>
+      </div>
+    </section>
+
+    <section class="view-panel active" id="panel-home">
+      <div class="install-box" aria-label="تثبيت التطبيق">
+        <div class="install-brand">
+          <div class="install-icon-wrap">
+            <img src="icon-192.png" alt="أيقونة تثبيت التطبيق" onerror="this.style.display='none'" />
+          </div>
+          <div class="install-text">
+            <h2>تثبيت التطبيق على الجهاز</h2>
+            <p id="installStatusText">أضف أيقونة واتساب أخبار تريم للوصول السريع</p>
+          </div>
+        </div>
+
+        <button type="button" class="install-btn" id="installAppBtn">
+          <span>⬇</span>
+          <span id="installBtnLabel">تثبيت التطبيق</span>
+        </button>
+      </div>
+
+      <div class="install-hint" id="installHint">
+        لإضافة التطبيق على هاتفك: افتح قائمة المتصفح (⋮ أو المشاركة) واختر <strong>«إضافة إلى الشاشة الرئيسية»</strong> أو <strong>«تثبيت التطبيق»</strong>.
+      </div>
+
+      <div class="section-label">خانات التواصل المباشر بالواتساب</div>
+
+      <div class="wa-card">
+        <div class="wa-card-info">
+          <h2>إدارة أخبار تريم</h2>
+          <p>للتواصل المباشر وإرسال الأخبار والملاحظات</p>
+        </div>
+        <a
+          class="wa-btn"
+          href="https://wa.me/967775035954?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D9%85%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1%20%D8%AA%D8%B1%D9%8A%D9%85."
+          target="_blank"
+          rel="noopener"
+        >تواصل بالواتس</a>
+      </div>
+
+      <div class="wa-card">
+        <div class="wa-card-info">
+          <h2>الإعلانات والتنسيق</h2>
+          <p>لطلب نشر إعلان أو تنسيق رسالة عبر واتساب</p>
+        </div>
+        <a
+          class="wa-btn"
+          href="https://wa.me/967775035954?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D8%B9%D8%A8%D8%B1%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1%20%D8%AA%D8%B1%D9%8A%D9%85."
+          target="_blank"
+          rel="noopener"
+        >تواصل بالواتس</a>
+      </div>
+
+      <form class="composer-box" id="waForm">
+        <h2>إرسال رسالة سريعة عبر واتساب</h2>
+
+        <div class="field-group">
+          <label for="targetSelect">اختر الجهة أو الرقم</label>
+          <select id="targetSelect">
+            <option value="967775035954">إدارة أخبار تريم</option>
+            <option value="967775035954">قسم الإعلانات</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="senderName">الاسم (اختياري)</label>
+          <input type="text" id="senderName" placeholder="اكتب اسمك هنا" />
+        </div>
+
+        <div class="field-group">
+          <label for="messageText">نص الرسالة</label>
+          <textarea id="messageText" placeholder="اكتب رسالتك هنا ليتم فتحها مباشرة في واتساب..." required></textarea>
+        </div>
+
+        <button type="submit" class="wa-btn full-btn">فتح المحادثة في واتساب</button>
+      </form>
+    </section>
+
+    <section class="view-panel" id="panel-services">
+      <div class="section-label">باقة الخدمات الذكية لأهل تريم</div>
+
+      <div class="services-grid">
+        <button type="button" class="service-tile" onclick="openModal('pharmacies')">
+          <div class="service-tile-top">
+            <span class="service-emoji">💊</span>
+            <span class="service-tag">مناوبة الليلة</span>
+          </div>
+          <h3>الصيدليات المناوبة</h3>
+          <p>صيدليات تريم المناوبة الليلة مع طلب دواء واتساب واتصال مباشر.</p>
+        </button>
+
+        <button type="button" class="service-tile" onclick="openModal('utilities')">
+          <div class="service-tile-top">
+            <span class="service-emoji">⚡</span>
+            <span class="service-tag">أحياء تريم</span>
+          </div>
+          <h3>الكهرباء والمياه</h3>
+          <p>تنبيهات وبرمجة الكهرباء والمياه في عيديد، الخليف، النويدرة، والمحيضرة.</p>
+        </button>
+
+        <button type="button" class="service-tile" onclick="openModal('craftsmen')">
+          <div class="service-tile-top">
+            <span class="service-emoji">🛠️</span>
+            <span class="service-tag">طوارئ وصيانة</span>
+          </div>
+          <h3>دليل الصنايعية</h3>
+          <p>كهربائي، سباك، تكييف، طاقة شمسية، وايت ماء، وغاز + تسجيل مهنتك.</p>
+        </button>
+
+        <button type="button" class="service-tile" onclick="openModal('travel')">
+          <div class="service-tile-top">
+            <span class="service-emoji">🚗</span>
+            <span class="service-tag">أنا مسافر الآن</span>
+          </div>
+          <h3>المواصلات والمقاعد</h3>
+          <p>أعلن عن رحلة بمقاعد شاغرة من تريم وإليها واحجز مباشرة عبر واتساب.</p>
+        </button>
+
+        <button type="button" class="service-tile" style="grid-column: 1 / -1;" onclick="openModal('fazaa')">
+          <div class="service-tile-top">
+            <span class="service-emoji">🩸</span>
+            <span class="service-tag">تكافل أهل تريم</span>
+          </div>
+          <h3>فزعة ومفقودات تريم</h3>
+          <p>نشر حالات التبرع بالدم الطارئة في مستشفى تريم أو المفقودات ومشاركتها في المجموعات بضغطة زر.</p>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modalTitle">خدمة تريم</h3>
+        <button type="button" class="modal-close" onclick="closeModal()" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    let dbRef = null;
+    let firestoreMod = null;
+
+    try {
+      const cfgMod = await import("./firebase-config.js").catch(() => null);
+      if (cfgMod && cfgMod.firebaseConfig && cfgMod.firebaseConfig.apiKey) {
+        const [{ initializeApp }, fs] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+        ]);
+        const app = initializeApp(cfgMod.firebaseConfig);
+        dbRef = fs.getFirestore(app);
+        firestoreMod = fs;
+
+        const badge = document.getElementById("syncStatusBadge");
+        if (badge) badge.textContent = "تريم • متصل بالسحابة";
+
+        const fxDoc = fs.doc(dbRef, "tarim_services", "fx_rates");
+        fs.onSnapshot(fxDoc, (snap) => {
+          if (snap.exists()) {
+            const d = snap.data();
+            if (d.sarToYer && d.usdToYer) {
+              window.TarimStore.setFxRatesLocal(Number(d.sarToYer), Number(d.usdToYer), false, d.updatedAt);
+            }
+          }
+        }, () => {});
+      }
+    } catch (_) {}
+
+    window.TarimCloud = {
+      async saveFxRates(sarToYer, usdToYer, updatedAt) {
+        if (!dbRef || !firestoreMod) return;
+        const ref = firestoreMod.doc(dbRef, "tarim_services", "fx_rates");
+        await firestoreMod.setDoc(ref, { sarToYer, usdToYer, updatedAt }, { merge: true });
+      },
+      async addRecord(collectionName, payload) {
+        if (!dbRef || !firestoreMod) return;
+        const col = firestoreMod.collection(dbRef, collectionName);
+        await firestoreMod.addDoc(col, { ...payload, createdAt: Date.now() });
+      }
+    };
+  </script>
+
+  <script>
+    const STORAGE_KEY = "akhbar_tarim_smart_services_v1";
+
+    const DEFAULT_STATE = {
+      fx: { sarToYer: 430, usdToYer: 1620, updatedAt: null },
+      pharmacies: [
+        {
+          id: "ph1",
+          name: "صيدلية الشفاء المناوبة - عيديد",
+          area: "عيديد - شارع أبو قصي",
+          hours: "مناوبة ليلية حتى 7:00 صباحاً",
+          phone: "967775035954"
+        },
+        {
+          id: "ph2",
+          name: "صيدلية النور الطبية - الخليف",
+          area: "الخليف - السوق العام",
+          hours: "مناوبة ليلية حتى 6:30 صباحاً",
+          phone: "967775035954"
+        }
+      ],
+      utilities: [
+        {
+          id: "ut1",
+          district: "عيديد والنويدرة والمحيضرة",
+          status: "برمجة منتظمة • تنبيهات الأحياء",
+          details: "يرجى فصل الأجهزة الحساسة وقت تشغيل المولدات والبرمجة، ومتابعة البلاغات الفورية عبر الإدارة."
+        },
+        {
+          id: "ut2",
+          district: "الخليف والسحيل والحاوي ودمون",
+          status: "متابعة المياه والكهرباء",
+          details: "تنظيم ضخ المياه حسب جدول الحارات، وفي حال انقطاع مفاجئ يُرجى إرسال الحي ورقم العداد للإدارة."
+        }
+      ],
+      craftsmen: [
+        { id: "cr1", name: "أبو علي للصيانة الكهربائية", trade: "كهربائي", area: "عيديد", phone: "967775035954" },
+        { id: "cr2", name: "فني التمديدات الصحية", trade: "سباك", area: "الخليف", phone: "967775035954" },
+        { id: "cr3", name: "مركز التبريد والتكييف", trade: "فني تكييف", area: "النويدرة", phone: "967775035954" },
+        { id: "cr4", name: "منظومة الطاقة الشمسية", trade: "طاقة شمسية", area: "المحيضرة", phone: "967775035954" },
+        { id: "cr5", name: "وايت مياه تريم", trade: "وايت ماء", area: "السحيل", phone: "967775035954" },
+        { id: "cr6", name: "توزيع أسطوانات الغاز", trade: "غاز", area: "عيديد", phone: "967775035954" }
+      ],
+      trips: [
+        {
+          id: "tr1",
+          driver: "أبو سالم",
+          route: "تريم ← سيئون",
+          time: "اليوم 4:30 عصراً",
+          seats: 3,
+          phone: "967775035954"
+        },
+        {
+          id: "tr2",
+          driver: "أبو عمر",
+          route: "تريم ← المكلا",
+          time: "غداً 7:00 صباحاً",
+          seats: 2,
+          phone: "967775035954"
+        }
+      ],
+      fazaa: [
+        {
+          id: "fz1",
+          type: "تبرع بالدم (مستشفى تريم)",
+          title: "مطلوب متبرع بالدم فصيلة O+ لمريض في مستشفى تريم",
+          contact: "967775035954"
+        },
+        {
+          id: "fz2",
+          type: "مفقودات تريم",
+          title: "مفقود محفظة / أوراق شخصية بالقرب من سوق تريم",
+          contact: "967775035954"
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          fx: { ...DEFAULT_STATE.fx, ...(parsed.fx || {}) },
+          pharmacies: Array.isArray(parsed.pharmacies) && parsed.pharmacies.length ? parsed.pharmacies : structuredClone(DEFAULT_STATE.pharmacies),
+          utilities: Array.isArray(parsed.utilities) && parsed.utilities.length ? parsed.utilities : structuredClone(DEFAULT_STATE.utilities),
+          craftsmen: Array.isArray(parsed.craftsmen) && parsed.craftsmen.length ? parsed.craftsmen : structuredClone(DEFAULT_STATE.craftsmen),
+          trips: Array.isArray(parsed.trips) && parsed.trips.length ? parsed.trips : structuredClone(DEFAULT_STATE.trips),
+          fazaa: Array.isArray(parsed.fazaa) && parsed.fazaa.length ? parsed.fazaa : structuredClone(DEFAULT_STATE.fazaa)
+        };
+      } catch (_) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+    }
+
+    function cleanPhone(p) {
+      return String(p || "").replace(/\D/g, "") || "967775035954";
+    }
+
+    function waLink(phone, text) {
+      return `https://wa.me/${cleanPhone(phone)}?text=${encodeURIComponent(text)}`;
+    }
+
+    function formatFxTime(ts) {
+      if (!ts) return "افتراضي";
+      try {
+        return new Date(ts).toLocaleTimeString("ar-YE", { hour: "2-digit", minute: "2-digit" });
+      } catch (_) {
+        return "محدث";
+      }
+    }
+
+    function renderFxStrip() {
+      const sarEl = document.getElementById("sarRateText");
+      const usdEl = document.getElementById("usdRateText");
+      const updEl = document.getElementById("fxUpdatedText");
+      if (sarEl) sarEl.textContent = `السعودي: ${Number(appState.fx.sarToYer).toLocaleString("ar-YE")} ر.ي`;
+      if (usdEl) usdEl.textContent = `الدولار: ${Number(appState.fx.usdToYer).toLocaleString("ar-YE")} ر.ي`;
+      if (updEl) updEl.textContent = `• ${formatFxTime(appState.fx.updatedAt)}`;
+    }
+
+    window.TarimStore = {
+      setFxRatesLocal(sarToYer, usdToYer, syncToCloud = true, updatedAt = null) {
+        appState.fx.sarToYer = Number(sarToYer) || appState.fx.sarToYer;
+        appState.fx.usdToYer = Number(usdToYer) || appState.fx.usdToYer;
+        appState.fx.updatedAt = updatedAt || Date.now();
+        saveState();
+        renderFxStrip();
+        if (syncToCloud && window.TarimCloud) {
+          window.TarimCloud.saveFxRates(appState.fx.sarToYer, appState.fx.usdToYer, appState.fx.updatedAt).catch(() => {});
+        }
+      }
+    };
+
+    renderFxStrip();
+
+    window.setQuickCalc = function (amount, direction) {
+      const amtInput = document.getElementById("calcAmount");
+      const dirSelect = document.getElementById("calcDirection");
+      if (amtInput) amtInput.value = amount;
+      if (dirSelect && direction) dirSelect.value = direction;
+      recalcCurrency();
+    };
+
+    window.switchTab = function (tabName) {
+      const homeBtn = document.getElementById("tabHomeBtn");
+      const srvBtn = document.getElementById("tabServicesBtn");
+      const homePanel = document.getElementById("panel-home");
+      const srvPanel = document.getElementById("panel-services");
+
+      if (tabName === "services") {
+        homeBtn.classList.remove("active");
+        srvBtn.classList.add("active");
+        homePanel.classList.remove("active");
+        srvPanel.classList.add("active");
+      } else {
+        srvBtn.classList.remove("active");
+        homeBtn.classList.add("active");
+        srvPanel.classList.remove("active");
+        homePanel.classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    let activeCraftTrade = "الكل";
+
+    window.openModal = function (serviceKey) {
+      const modal = document.getElementById("serviceModal");
+      const title = document.getElementById("modalTitle");
+      const body = document.getElementById("modalBody");
+
+      if (serviceKey === "fxCalc") {
+        title.textContent = "🧮 حاسبة الصرف الفورية - تريم";
+        body.innerHTML = `
+          <div class="calc-box">
+            <div class="quick-amounts">
+              <button type="button" class="chip-btn" onclick="setQuickCalc(50, 'sar_to_yer')">50 سعودي</button>
+              <button type="button" class="chip-btn" onclick="setQuickCalc(100, 'sar_to_yer')">100 سعودي</button>
+              <button type="button" class="chip-btn" onclick="setQuickCalc(500, 'sar_to_yer')">500 سعودي</button>
+              <button type="button" class="chip-btn" onclick="setQuickCalc(100, 'usd_to_yer')">100 دولار</button>
+            </div>
+            <div class="field-group">
+              <label for="calcAmount">المبلغ المراد تحويله</label>
+              <input type="number" id="calcAmount" value="100" min="0" step="any" oninput="recalcCurrency()" />
+            </div>
+            <div class="field-group">
+              <label for="calcDirection">اتجاه التحويل</label>
+              <select id="calcDirection" onchange="recalcCurrency()">
+                <option value="sar_to_yer">ريال سعودي (SAR) ← ريال يمني (YER)</option>
+                <option value="yer_to_sar">ريال يمني (YER) ← ريال سعودي (SAR)</option>
+                <option value="usd_to_yer">دولار أمريكي (USD) ← ريال يمني (YER)</option>
+                <option value="yer_to_usd">ريال يمني (YER) ← دولار أمريكي (USD)</option>
+              </select>
+            </div>
+            <div class="calc-result" id="calcResultBox">النتيجة تظهر هنا</div>
+            <div class="item-meta">الأسعار المعتمدة حالياً: 1 سعودي = ${appState.fx.sarToYer} ر.ي | 1 دولار = ${appState.fx.usdToYer} ر.ي</div>
+          </div>
+        `;
+        recalcCurrency();
+      } else if (serviceKey === "fxAdmin") {
+        title.textContent = "⚙️ تحديث أسعار الصرف اليومية";
+        body.innerHTML = `
+          <form class="composer-box" onsubmit="submitFxUpdate(event)">
+            <div class="field-group">
+              <label for="adminSarRate">سعر الريال السعودي مقابل اليمني</label>
+              <input type="number" id="adminSarRate" value="${appState.fx.sarToYer}" step="any" required />
+            </div>
+            <div class="field-group">
+              <label for="adminUsdRate">سعر الدولار مقابل اليمني</label>
+              <input type="number" id="adminUsdRate" value="${appState.fx.usdToYer}" step="any" required />
+            </div>
+            <button type="submit" class="wa-btn full-btn">حفظ وتحديث السعر</button>
+          </form>
+        `;
+      } else if (serviceKey === "pharmacies") {
+        title.textContent = "💊 الصيدليات المناوبة الليلة في تريم";
+        body.innerHTML = appState.pharmacies.map((p) => {
+          const msg = `السلام عليكم، أستفسر عن توفر دواء من (${p.name}) عبر واتساب أخبار تريم.`;
+          return `
+            <div class="list-item-card">
+              <div class="item-head">
+                <span class="item-title">${escapeHtml(p.name)}</span>
+                <span class="item-badge">${escapeHtml(p.hours)}</span>
+              </div>
+              <div class="item-meta">الموقع: ${escapeHtml(p.area)}</div>
+              <div class="item-actions">
+                <a class="wa-btn" href="${waLink(p.phone, msg)}" target="_blank" rel="noopener">اطلب دواء واتساب</a>
+                <a class="call-btn" href="tel:+${cleanPhone(p.phone)}">📞 اتصال</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } else if (serviceKey === "utilities") {
+        title.textContent = "⚡ الكهرباء والمياه في أحياء تريم";
+        body.innerHTML = appState.utilities.map((u) => {
+          const msg = `السلام عليكم، بلاغ/استفسار بخصوص الكهرباء أو المياه في حي (${u.district}) من تطبيق أخبار تريم.`;
+          return `
+            <div class="list-item-card">
+              <div class="item-head">
+                <span class="item-title">${escapeHtml(u.district)}</span>
+                <span class="item-badge">${escapeHtml(u.status)}</span>
+              </div>
+              <div class="item-meta">${escapeHtml(u.details)}</div>
+              <div class="item-actions">
+                <a class="wa-btn" href="${waLink("967775035954", msg)}" target="_blank" rel="noopener">إرسال بلاغ واتساب</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } else if (serviceKey === "craftsmen") {
+        title.textContent = "🛠️ دليل الصنايعية والطوارئ السريعة";
+        activeCraftTrade = "الكل";
+        body.innerHTML = `
+          <div class="item-actions" style="justify-content: space-between;">
+            <div class="filter-row" id="craftFilters">
+              ${["الكل", "كهربائي", "سباك", "فني تكييف", "طاقة شمسية", "وايت ماء", "غاز"].map((tr) =>
+                `<button type="button" class="chip-btn ${tr === "الكل" ? "active" : ""}" onclick="filterCraftsmen('${tr}', this)">${tr}</button>`
+              ).join("")}
+            </div>
+            <button type="button" class="calc-btn" onclick="toggleSubForm('craftForm')">+ سجل مهنتك</button>
+          </div>
+
+          <form class="sub-form" id="craftForm" onsubmit="addCraftsman(event)">
+            <div class="field-group">
+              <label for="crName">الاسم أو اسم الورشة</label>
+              <input type="text" id="crName" placeholder="مثال: أبو محمد للكهرباء" required />
+            </div>
+            <div class="field-group">
+              <label for="crTrade">المهنة</label>
+              <select id="crTrade">
+                <option value="كهربائي">كهربائي</option>
+                <option value="سباك">سباك</option>
+                <option value="فني تكييف">فني تكييف</option>
+                <option value="طاقة شمسية">طاقة شمسية</option>
+                <option value="وايت ماء">وايت ماء</option>
+                <option value="غاز">غاز</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="crArea">الحي في تريم</label>
+              <input type="text" id="crArea" placeholder="مثال: عيديد، الخليف، النويدرة" required />
+            </div>
+            <div class="field-group">
+              <label for="crPhone">رقم الواتساب / الاتصال (مثال: 96777...)</label>
+              <input type="tel" id="crPhone" placeholder="967775035954" required />
+            </div>
+            <button type="submit" class="wa-btn full-btn">حفظ في الدليل</button>
+          </form>
+
+          <div id="craftsmenList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        `;
+        renderCraftsmenList();
+      } else if (serviceKey === "travel") {
+        title.textContent = "🚗 المواصلات — أنا مسافر الآن";
+        body.innerHTML = `
+          <div class="item-actions" style="justify-content: space-between;">
+            <span class="item-meta">رحلات ومقاعد متاحة من تريم وإليها</span>
+            <button type="button" class="calc-btn" onclick="toggleSubForm('tripForm')">+ أعلن عن رحلة (مقاعد شاغرة)</button>
+          </div>
+
+          <form class="sub-form" id="tripForm" onsubmit="addTrip(event)">
+            <div class="field-group">
+              <label for="trDriver">اسم السائق</label>
+              <input type="text" id="trDriver" placeholder="اكتب اسمك" required />
+            </div>
+            <div class="field-group">
+              <label for="trRoute">الوجهة</label>
+              <input type="text" id="trRoute" placeholder="مثال: تريم ← سيئون أو المكلا" required />
+            </div>
+            <div class="field-group">
+              <label for="trTime">وقت الانطلاق</label>
+              <input type="text" id="trTime" placeholder="مثال: اليوم 5:00 عصراً" required />
+            </div>
+            <div class="field-group">
+              <label for="trSeats">عدد المقاعد المتاحة</label>
+              <input type="number" id="trSeats" value="2" min="1" max="15" required />
+            </div>
+            <div class="field-group">
+              <label for="trPhone">رقم الواتساب للحجز</label>
+              <input type="tel" id="trPhone" placeholder="967775035954" required />
+            </div>
+            <button type="submit" class="wa-btn full-btn">نشر الرحلة</button>
+          </form>
+
+          <div id="tripsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        `;
+        renderTripsList();
+      } else if (serviceKey === "fazaa") {
+        title.textContent = "🩸 فزعة ومفقودات تريم";
+        body.innerHTML = `
+          <div class="item-actions" style="justify-content: space-between;">
+            <span class="item-meta">حالات تبرع بالدم ومفقودات أهل تريم</span>
+            <button type="button" class="calc-btn" onclick="toggleSubForm('fazaaForm')">+ نشر حالة جديدة</button>
+          </div>
+
+          <form class="sub-form" id="fazaaForm" onsubmit="addFazaa(event)">
+            <div class="field-group">
+              <label for="fzType">نوع الحالة</label>
+              <select id="fzType">
+                <option value="تبرع بالدم (مستشفى تريم)">تبرع بالدم (مستشفى تريم)</option>
+                <option value="مفقودات تريم">مفقودات تريم</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="fzTitle">تفاصيل الحالة أو المفقود</label>
+              <textarea id="fzTitle" placeholder="اكتب الفصيلة أو وصف المفقود ومكان وتفاصيل التواصل..." required></textarea>
+            </div>
+            <div class="field-group">
+              <label for="fzContact">رقم التواصل</label>
+              <input type="tel" id="fzContact" placeholder="967775035954" required />
+            </div>
+            <button type="submit" class="wa-btn full-btn">إضافة ونشر الحالة</button>
+          </form>
+
+          <div id="fazaaList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        `;
+        renderFazaaList();
+      }
+
+      modal.classList.add("open");
+    };
+
+    window.closeModal = function () {
+      document.getElementById("serviceModal").classList.remove("open");
+    };
+
+    document.getElementById("serviceModal").addEventListener("click", function (e) {
+      if (e.target === this) closeModal();
+    });
+
+    window.toggleSubForm = function (id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("open");
+    };
+
+    window.recalcCurrency = function () {
+      const amt = parseFloat(document.getElementById("calcAmount")?.value || "0") || 0;
+      const dir = document.getElementById("calcDirection")?.value || "sar_to_yer";
+      const resBox = document.getElementById("calcResultBox");
+      if (!resBox) return;
+
+      const sar = Number(appState.fx.sarToYer) || 1;
+      const usd = Number(appState.fx.usdToYer) || 1;
+
+      if (dir === "sar_to_yer") {
+        resBox.textContent = `${amt.toLocaleString("ar-YE")} ريال سعودي = ${(amt * sar).toLocaleString("ar-YE", { maximumFractionDigits: 2 })} ريال يمني`;
+      } else if (dir === "yer_to_sar") {
+        resBox.textContent = `${amt.toLocaleString("ar-YE")} ريال يمني = ${(amt / sar).toLocaleString("ar-YE", { maximumFractionDigits: 2 })} ريال سعودي`;
+      } else if (dir === "usd_to_yer") {
+        resBox.textContent = `${amt.toLocaleString("ar-YE")} دولار = ${(amt * usd).toLocaleString("ar-YE", { maximumFractionDigits: 2 })} ريال يمني`;
+      } else {
+        resBox.textContent = `${amt.toLocaleString("ar-YE")} ريال يمني = ${(amt / usd).toLocaleString("ar-YE", { maximumFractionDigits: 2 })} دولار`;
+      }
+    };
+
+    window.submitFxUpdate = function (e) {
+      e.preventDefault();
+      const sarVal = parseFloat(document.getElementById("adminSarRate").value);
+      const usdVal = parseFloat(document.getElementById("adminUsdRate").value);
+      if (sarVal > 0 && usdVal > 0) {
+        window.TarimStore.setFxRatesLocal(sarVal, usdVal, true);
+        closeModal();
+      }
+    };
+
+    window.filterCraftsmen = function (trade, btnEl) {
+      activeCraftTrade = trade;
+      document.querySelectorAll("#craftFilters .chip-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderCraftsmenList();
+    };
+
+    function renderCraftsmenList() {
+      const wrap = document.getElementById("craftsmenList");
+      if (!wrap) return;
+      const items = activeCraftTrade === "الكل"
+        ? appState.craftsmen
+        : appState.craftsmen.filter((c) => c.trade === activeCraftTrade);
+
+      wrap.innerHTML = items.map((c) => {
+        const msg = `السلام عليكم (${c.name})، أحتاج خدمة (${c.trade}) في حي (${c.area}) عبر واتساب أخبار تريم.`;
+        return `
+          <div class="list-item-card">
+            <div class="item-head">
+              <span class="item-title">${escapeHtml(c.name)}</span>
+              <span class="item-badge">${escapeHtml(c.trade)} • ${escapeHtml(c.area)}</span>
+            </div>
+            <div class="item-actions">
+              <a class="wa-btn" href="${waLink(c.phone, msg)}" target="_blank" rel="noopener">واتساب</a>
+              <a class="call-btn" href="tel:+${cleanPhone(c.phone)}">📞 اتصال</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.addCraftsman = function (e) {
+      e.preventDefault();
+      const name = document.getElementById("crName").value.trim();
+      const trade = document.getElementById("crTrade").value;
+      const area = document.getElementById("crArea").value.trim();
+      const phone = cleanPhone(document.getElementById("crPhone").value);
+      if (!name || !area) return;
+
+      const record = { id: "cr_" + Date.now(), name, trade, area, phone };
+      appState.craftsmen.unshift(record);
+      saveState();
+      if (window.TarimCloud) window.TarimCloud.addRecord("craftsmen", record).catch(() => {});
+      renderCraftsmenList();
+      e.target.reset();
+      e.target.classList.remove("open");
+    };
+
+    function renderTripsList() {
+      const wrap = document.getElementById("tripsList");
+      if (!wrap) return;
+
+      wrap.innerHTML = appState.trips.map((t) => {
+        const msg = `السلام عليكم (${t.driver})، أرغب بحجز مقعد في رحلة (${t.route}) وقت الانطلاق (${t.time}) عبر واتساب أخبار تريم.`;
+        return `
+          <div class="list-item-card">
+            <div class="item-head">
+              <span class="item-title">${escapeHtml(t.route)}</span>
+              <span class="item-badge">${Number(t.seats)} مقاعد شاغرة</span>
+            </div>
+            <div class="item-meta">السائق: ${escapeHtml(t.driver)} • الانطلاق: ${escapeHtml(t.time)}</div>
+            <div class="item-actions">
+              <a class="wa-btn" href="${waLink(t.phone, msg)}" target="_blank" rel="noopener">حجز عبر واتساب</a>
+              <a class="call-btn" href="tel:+${cleanPhone(t.phone)}">📞 اتصال</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.addTrip = function (e) {
+      e.preventDefault();
+      const driver = document.getElementById("trDriver").value.trim();
+      const route = document.getElementById("trRoute").value.trim();
+      const time = document.getElementById("trTime").value.trim();
+      const seats = parseInt(document.getElementById("trSeats").value, 10) || 1;
+      const phone = cleanPhone(document.getElementById("trPhone").value);
+      if (!driver || !route || !time) return;
+
+      const record = { id: "tr_" + Date.now(), driver, route, time, seats, phone };
+      appState.trips.unshift(record);
+      saveState();
+      if (window.TarimCloud) window.TarimCloud.addRecord("trips", record).catch(() => {});
+      renderTripsList();
+      e.target.reset();
+      e.target.classList.remove("open");
+    };
+
+    function renderFazaaList() {
+      const wrap = document.getElementById("fazaaList");
+      if (!wrap) return;
+
+      wrap.innerHTML = appState.fazaa.map((f) => {
+        const isBlood = String(f.type).includes("دم");
+        const shareText = `📢 *${f.type} - أخبار تريم*\n${f.title}\n📞 للتواصل: +${cleanPhone(f.contact)}`;
+        return `
+          <div class="list-item-card ${isBlood ? "urgent" : ""}">
+            <div class="item-head">
+              <span class="item-title">${escapeHtml(f.type)}</span>
+              <span class="item-badge">${isBlood ? "حالة طارئة" : "مفقودات"}</span>
+            </div>
+            <div class="item-meta">${escapeHtml(f.title)}</div>
+            <div class="item-actions">
+              <a class="wa-btn" href="${waLink("", shareText)}" target="_blank" rel="noopener">مشاركة عبر واتساب</a>
+              <a class="call-btn" href="tel:+${cleanPhone(f.contact)}">📞 اتصال</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.addFazaa = function (e) {
+      e.preventDefault();
+      const type = document.getElementById("fzType").value;
+      const title = document.getElementById("fzTitle").value.trim();
+      const contact = cleanPhone(document.getElementById("fzContact").value);
+      if (!title) return;
+
+      const record = { id: "fz_" + Date.now(), type, title, contact };
+      appState.fazaa.unshift(record);
+      saveState();
+      if (window.TarimCloud) window.TarimCloud.addRecord("fazaa", record).catch(() => {});
+      renderFazaaList();
+      e.target.reset();
+      e.target.classList.remove("open");
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById("installAppBtn");
+    const installBtnLabel = document.getElementById("installBtnLabel");
+    const installStatusText = document.getElementById("installStatusText");
+    const installHint = document.getElementById("installHint");
+
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    if (isStandalone) {
+      installBtnLabel.textContent = "مثبّت على الجهاز";
+      installStatusText.textContent = "التطبيق يعمل حالياً كأيقونة مستقلة على جهازك";
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installBtnLabel.textContent = "تثبيت التطبيق";
+      installStatusText.textContent = "اضغط لتثبيت التطبيق مباشرة على جهازك";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installHint.classList.remove("show");
+        if (choice && choice.outcome === "accepted") {
+          installBtnLabel.textContent = "تم التثبيت";
+          installStatusText.textContent = "تمت إضافة أيقونة التطبيق بنجاح";
+        }
+      } else {
+        installHint.classList.toggle("show");
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      installHint.classList.remove("show");
+      installBtnLabel.textContent = "تم التثبيت";
+      installStatusText.textContent = "تمت إضافة أيقونة التطبيق بنجاح";
+    });
+
+    document.getElementById("waForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const phone = document.getElementById("targetSelect").value.replace(/\D/g, "");
+      const name = document.getElementById("senderName").value.trim();
+      const text = document.getElementById("messageText").value.trim();
+      if (!text) return;
+
+      const fullMessage = name
+        ? `الاسم: ${name}\nالرسالة: ${text}`
+        : text;
+
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(fullMessage)}`;
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
+
